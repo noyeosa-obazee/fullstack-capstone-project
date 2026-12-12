@@ -6,11 +6,12 @@ const pinoLogger = require('./logger');
 
 const connectToDatabase = require('./models/db');
 const {loadData} = require("./util/import-mongo/index");
+const giftRoutes = require('./routes/giftRoutes')
 
 
 const app = express();
 app.use("*",cors());
-const port = 3060;
+const port = 3000;
 
 // Connect to MongoDB; we just do this one time
 connectToDatabase().then(() => {
@@ -41,7 +42,7 @@ app.use(pinoHttp({ logger }));
 // Search API Task 2: add the searchRoutes to the server by using the app.use() method.
 //{{insert code here}}
 
-
+app.use("/api/gifts", giftRoutes)
 // Global Error Handler
 app.use((err, req, res, next) => {
     console.error(err);
