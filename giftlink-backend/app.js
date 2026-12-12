@@ -7,6 +7,7 @@ const pinoLogger = require('./logger');
 const connectToDatabase = require('./models/db');
 const {loadData} = require("./util/import-mongo/index");
 const giftRoutes = require('./routes/giftRoutes')
+const searchRoutes = require('./routes/searchRoutes')
 
 
 const app = express();
@@ -35,14 +36,9 @@ const logger = require('./logger');
 
 app.use(pinoHttp({ logger }));
 
-// Use Routes
-// Gift API Task 2: add the giftRoutes to the server by using the app.use() method.
-//{{insert code here}}
-
-// Search API Task 2: add the searchRoutes to the server by using the app.use() method.
-//{{insert code here}}
-
 app.use("/api/gifts", giftRoutes)
+app.use("/api/search", searchRoutes)
+
 // Global Error Handler
 app.use((err, req, res, next) => {
     console.error(err);
