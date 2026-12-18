@@ -6,8 +6,8 @@ const pinoLogger = require('./logger');
 
 const connectToDatabase = require('./models/db');
 const {loadData} = require("./util/import-mongo/index");
-const giftRoutes = require('./routes/giftRoutes')
-const searchRoutes = require('./routes/searchRoutes')
+const giftRoutes = require('./routes/giftRoutes');
+const searchRoutes = require('./routes/searchRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 
@@ -24,12 +24,6 @@ connectToDatabase().then(() => {
 
 app.use(express.json());
 
-// Route files
-// Gift API Task 1: import the giftRoutes and store in a constant called giftroutes
-//{{insert code here}}
-
-// Search API Task 1: import the searchRoutes and store in a constant called searchRoutes
-//{{insert code here}}
 
 
 const pinoHttp = require('pino-http');
@@ -37,8 +31,8 @@ const logger = require('./logger');
 
 app.use(pinoHttp({ logger }));
 
-app.use("/api/gifts", giftRoutes)
-app.use("/api/search", searchRoutes)
+app.use("/api/gifts", giftRoutes);
+app.use("/api/search", searchRoutes);
 app.use('/api/auth', authRoutes);
 
 
@@ -49,8 +43,8 @@ app.use((err, req, res, next) => {
 });
 
 app.get("/",(req,res)=>{
-    res.send("Inside the server")
-})
+    res.send("Inside the server");
+});
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
